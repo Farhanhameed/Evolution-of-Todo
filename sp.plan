@@ -1,0 +1,164 @@
+# EVOLUTION OF TODO PROJECT
+## Phase I Technical Plan: In-Memory Console Todo Application
+
+**Effective Date:** January 3, 2026  
+**Project:** Evolution of Todo  
+**Phase:** I  
+**Constitution Compliance:** This plan derives strictly from Phase I specification and global constitution
+
+## OVERVIEW
+
+This technical plan describes HOW the approved Phase I requirements will be implemented. The plan adheres strictly to the Phase I specification and global constitution, implementing only the approved features without introducing any new functionality.
+
+## APPLICATION STRUCTURE
+
+### Single Python Program Architecture
+- Main application file: `todo_app.py`
+- Single-file implementation containing all necessary functionality
+- Modular organization within the file using functions for separation of concerns
+- No external dependencies beyond Python standard library
+- Console-based interface with no GUI or web components
+
+## IN-MEMORY DATA STRUCTURES
+
+### Task Storage
+- Use a Python list to store task dictionaries in memory
+- Each task represented as a dictionary with keys: 'id', 'description', 'status'
+- Example structure: `tasks = [{'id': 1, 'description': 'Sample task', 'status': False}, ...]`
+- Initialize empty list at application start
+- Data exists only during runtime; no persistence beyond application termination
+
+### Task Dictionary Structure
+- `'id'` (int): Unique identifier for each task
+- `'description'` (str): Task description text
+- `'status'` (bool): Completion status (True = complete, False = incomplete)
+
+## TASK IDENTIFICATION STRATEGY
+
+### ID Generation
+- Maintain a global counter variable (`next_id`) starting at 1
+- Increment counter each time a new task is created
+- Assign current counter value as the new task's ID
+- Counter persists throughout application runtime
+- No ID reuse; each new task receives the next sequential ID
+
+## CLI CONTROL FLOW
+
+### Main Application Loop
+- Implement a continuous loop that displays the main menu
+- Process user input and route to appropriate functionality
+- Continue until user selects the exit option
+- Handle invalid menu selections gracefully
+
+### Menu Display and Input Handling
+- Display formatted menu with numbered options (1-6)
+- Prompt user for input with clear instructions
+- Validate input is a number within the expected range
+- Route to appropriate function based on user selection
+- Return to main menu after each operation completes
+
+### Input Validation
+- Validate numeric input for menu selections
+- Validate task IDs exist in the task list
+- Validate task descriptions are not empty or whitespace-only
+- Provide clear error messages for invalid input
+- Return to main menu after displaying error messages
+
+## SEPARATION OF RESPONSIBILITIES
+
+### Data Handling Layer
+- Functions for task operations (add, update, delete, mark complete)
+- Functions to manipulate the in-memory task list
+- ID generation and management functions
+- No direct user interface concerns
+
+### CLI Interface Layer
+- Functions for displaying menus and messages
+- Functions for collecting user input
+- Functions for formatting and displaying task lists
+- Error message display functions
+- No direct data manipulation concerns
+
+### Function Organization
+- `add_task(description)`: Add a new task to the list
+- `view_tasks()`: Display all tasks in the list
+- `update_task(task_id, new_description)`: Update a task's description
+- `delete_task(task_id)`: Remove a task from the list
+- `toggle_task_status(task_id)`: Toggle a task's completion status
+- `display_menu()`: Show the main menu options
+- `get_user_input()`: Handle user input processing
+- `validate_task_id(task_id)`: Check if a task ID exists
+
+## ERROR HANDLING STRATEGY
+
+### Invalid Input Handling
+- Catch `ValueError` exceptions when converting user input to integers
+- Validate menu selections are within the 1-6 range
+- Validate task IDs are positive integers
+- Display appropriate error messages for invalid input
+- Return to main menu after error display
+
+### Missing Task Handling
+- Implement validation function to check if a task ID exists in the list
+- Before performing operations on a task, verify its existence
+- Display error message if task ID does not exist
+- Return to main menu without performing the operation
+
+### Empty List Handling
+- Check if task list is empty before displaying tasks
+- Display appropriate message when no tasks exist
+- Prevent operations on non-existent tasks
+
+### Empty Description Handling
+- Validate that task descriptions are not empty or whitespace-only
+- Trim whitespace from user input before validation
+- Display error message if description is invalid
+- Prevent creation or update with empty descriptions
+
+## IMPLEMENTATION SEQUENCE
+
+### Step 1: Data Structure Setup
+- Define global variables for task storage and ID counter
+- Initialize empty task list and ID counter
+
+### Step 2: Core Data Functions
+- Implement functions for all task operations
+- Implement ID generation and validation functions
+- Ensure all functions operate on in-memory data only
+
+### Step 3: CLI Interface Functions
+- Implement menu display function
+- Implement user input handling functions
+- Implement error message display functions
+
+### Step 4: Main Application Loop
+- Implement the main loop that orchestrates all functionality
+- Connect menu options to appropriate functions
+- Implement error handling in the main flow
+
+### Step 5: Testing and Validation
+- Test all functionality paths
+- Validate error handling works correctly
+- Ensure compliance with specification requirements
+
+## COMPLIANCE WITH SPECIFICATION
+
+This plan implements exactly the features specified in Phase I:
+- Add Task functionality through `add_task()` function
+- View Task List functionality through `view_tasks()` function
+- Update Task functionality through `update_task()` function
+- Delete Task functionality through `delete_task()` function
+- Mark Task Complete/Incomplete functionality through `toggle_task_status()` function
+
+All implementation details adhere to the specification's user stories, data model, CLI flow, and error cases without introducing any additional features.
+
+## COMPLIANCE WITH GLOBAL CONSTITUTION
+
+- Follows Constitution → Specifications → Plan → Tasks → Implement sequence
+- Implements only approved specifications without feature invention
+- Maintains architectural boundaries preventing future-phase feature leakage
+- Uses only approved technology (Python)
+- Supports clean architecture with separation of concerns
+
+---
+*This technical plan describes the implementation approach for Phase I of the Evolution of Todo project. All implementation must follow this plan to ensure specification compliance.*

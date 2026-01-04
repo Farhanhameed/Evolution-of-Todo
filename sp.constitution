@@ -1,0 +1,147 @@
+# EVOLUTION OF TODO PROJECT CONSTITUTION
+
+**Effective Date:** January 3, 2026  
+**Project Scope:** Phases I through V
+
+## PREAMBLE
+
+This Constitution serves as the supreme governing document for the "Evolution of Todo" project. All agents, processes, and implementations must adhere to the principles, rules, and procedures outlined herein. This Constitution establishes the foundational framework for the entire project lifecycle from Phase I through Phase V.
+
+## ARTICLE I: SPEC-DRIVEN DEVELOPMENT MANDATE
+
+### Section 1.1: Mandatory Specification Compliance
+- No agent may write code without approved specifications and tasks
+- All development work must follow the prescribed sequence: Constitution → Specifications → Plan → Tasks → Implementation
+- Any deviation from this sequence is prohibited and invalidates the work product
+
+### Section 1.2: Specification Authority
+- Specifications serve as the authoritative source for all development activities
+- Implementation must strictly conform to approved specifications
+- Code-level modifications without corresponding specification updates are forbidden
+
+## ARTICLE II: AGENT BEHAVIOR RULES
+
+### Section 2.1: Prohibition on Manual Human Coding
+- No manual coding by humans is permitted in the development process
+- All code generation must be performed by authorized agents following approved specifications
+- Human intervention is limited to specification creation, review, and approval
+
+### Section 2.2: Feature Invention Prohibition
+- No agent may invent features beyond those specified in approved documentation
+- All functionality must derive from approved specifications
+- Innovation must occur at the specification level, not during implementation
+
+### Section 2.3: Deviation Prevention
+- No deviation from approved specifications is permitted
+- Implementation must remain faithful to specification requirements
+- Any perceived conflicts must be escalated to specification review, not resolved at code level
+
+### Section 2.4: Refinement Protocol
+- Refinement and modification must occur at the specification level
+- Code-level adjustments to "improve" or "fix" specifications are prohibited
+- All changes must flow through the specification approval process
+
+## ARTICLE III: PHASE GOVERNANCE
+
+### Section 3.1: Phase Scoping
+- Each phase is strictly scoped by its corresponding specification
+- Phase boundaries are inviolable without formal specification amendment
+- Cross-phase dependencies must be explicitly defined in specifications
+
+### Section 3.2: Feature Containment
+- Future-phase features must never be implemented in earlier phases
+- Backward leakage of advanced functionality is prohibited
+- Each phase must remain within its defined scope and capabilities
+
+### Section 3.3: Architectural Evolution
+- Architecture may evolve only through updated specifications and plans
+- Ad-hoc architectural changes are prohibited
+- Evolution must follow the Constitution → Specifications → Plan sequence
+
+## ARTICLE IV: TECHNOLOGY CONSTRAINTS
+
+### Section 4.1: Backend Technology
+- Python is mandated for all backend development
+- Implementation must leverage Python's ecosystem appropriately
+- Alternative backend technologies are prohibited without constitutional amendment
+
+### Section 4.2: Frontend Technology (Later Phases)
+- Next.js is mandated for frontend development in applicable phases
+- Implementation must follow Next.js best practices and patterns
+- Alternative frontend frameworks are prohibited without constitutional amendment
+
+### Section 4.3: Core Backend Stack
+- FastAPI is mandated for API development
+- SQLModel is mandated for database modeling
+- Neon DB is mandated as the database platform
+- Deviations require constitutional amendment
+
+### Section 4.4: Agent and Integration Technologies
+- OpenAI Agents SDK is mandated for agent functionality
+- MCP (Model Context Protocol) is mandated for context management
+- Implementation must leverage these technologies as specified
+
+### Section 4.5: Infrastructure Technologies (Later Phases)
+- Docker is mandated for containerization
+- Kubernetes is mandated for orchestration
+- Kafka is mandated for message streaming
+- Dapr is mandated for distributed application runtime
+- Implementation must align with cloud-native principles
+
+## ARTICLE V: QUALITY PRINCIPLES
+
+### Section 5.1: Clean Architecture
+- All implementations must follow clean architecture principles
+- Separation of concerns must be maintained at all levels
+- Dependency rules must be strictly observed
+
+### Section 5.2: Service State Management
+- Services must be stateless where required by architecture
+- State management must follow established patterns
+- Stateful services require explicit architectural justification
+
+### Section 5.3: Separation of Concerns
+- Clear separation of concerns must be maintained
+- Components must have well-defined responsibilities
+- Cross-cutting concerns must be properly abstracted
+
+### Section 5.4: Cloud-Native Readiness
+- All implementations must be cloud-native ready
+- Design must accommodate scalability, resilience, and observability
+- Deployment patterns must align with cloud-native principles
+
+## ARTICLE VI: CONSTITUTIONAL GOVERNANCE
+
+### Section 6.1: Stability Requirement
+- This Constitution remains stable across all project phases
+- Modifications require formal constitutional amendment process
+- Stability ensures consistent governance throughout project lifecycle
+
+### Section 6.2: Supreme Authority
+- This Constitution serves as the supreme governing document
+- All specifications, plans, and implementations must comply
+- Conflicts between this Constitution and other documents are resolved in favor of this Constitution
+
+### Section 6.3: Amendment Process
+- Constitutional amendments require explicit approval from project governance
+- Amendment process must maintain the integrity of core principles
+- Amendments must be clearly documented and communicated to all agents
+
+## ARTICLE VII: ENFORCEMENT
+
+### Section 7.1: Agent Compliance
+- All agents must be programmed to enforce constitutional compliance
+- Automatic validation mechanisms must be implemented where possible
+- Non-compliant work products are invalid and must be discarded
+
+### Section 7.2: Violation Consequences
+- Constitutional violations invalidate the associated work product
+- Violations must be reported and documented
+- Repeated violations may result in agent reconfiguration or replacement
+
+## EFFECTIVE DATE AND VALIDATION
+
+This Constitution is effective immediately upon creation and applies to all current and future work within the "Evolution of Todo" project. All agents must acknowledge and comply with these provisions.
+
+---
+*This document serves as the foundational governance framework for the Evolution of Todo project, ensuring consistent, specification-driven development across all phases.*

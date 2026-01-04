@@ -1,0 +1,246 @@
+# EVOLUTION OF TODO PROJECT
+## Phase I Specification: In-Memory Console Todo Application
+
+**Effective Date:** January 3, 2026  
+**Project:** Evolution of Todo  
+**Phase:** I  
+**Constitution Compliance:** This specification fully complies with the global constitution
+
+## OVERVIEW
+
+Phase I delivers a single-user, in-memory console-based todo application written in Python. The application operates entirely in memory with no persistence beyond runtime. This phase focuses on core task management functionality without any external dependencies, databases, or advanced features.
+
+## SCOPE
+
+### In Scope
+- In-memory Python console application
+- Single-user operation
+- Basic task management features
+- Menu-based CLI interaction
+- No persistence beyond runtime
+
+### Out of Scope
+- Databases or file storage
+- Authentication or user management
+- Web interfaces or APIs
+- Multi-user functionality
+- Advanced or intermediate features
+- Network connectivity
+- Any features from future phases
+
+## USER STORIES
+
+### US-001: Add Task
+**As** a user  
+**I want** to add new tasks to my todo list  
+**So that** I can keep track of things I need to do
+
+**Acceptance Criteria:**
+- User can enter a task description
+- Task is added to the in-memory list
+- Task is assigned a unique ID automatically
+- User receives confirmation of successful addition
+- System prevents adding empty task descriptions
+
+### US-002: View Task List
+**As** a user  
+**I want** to view all tasks in my todo list  
+**So that** I can see what I need to do
+
+**Acceptance Criteria:**
+- User can view all tasks with their status (complete/incomplete)
+- Tasks are displayed with their ID and description
+- If no tasks exist, appropriate message is shown
+- Completed tasks are visually distinguished from incomplete ones
+
+### US-003: Update Task
+**As** a user  
+**I want** to update an existing task description  
+**So that** I can modify what I need to do
+
+**Acceptance Criteria:**
+- User can select a task by ID
+- User can provide a new description for the task
+- Task description is updated in memory
+- User receives confirmation of successful update
+- System validates that the task ID exists before updating
+
+### US-004: Delete Task
+**As** a user  
+**I want** to remove tasks I no longer need  
+**So that** I can keep my todo list clean and relevant
+
+**Acceptance Criteria:**
+- User can select a task by ID for deletion
+- Task is removed from the in-memory list
+- User receives confirmation of successful deletion
+- System validates that the task ID exists before deletion
+
+### US-005: Mark Task Complete/Incomplete
+**As** a user  
+**I want** to mark tasks as complete or incomplete  
+**So that** I can track my progress
+
+**Acceptance Criteria:**
+- User can select a task by ID to toggle its completion status
+- Task status changes from complete to incomplete or vice versa
+- User receives confirmation of status change
+- System validates that the task ID exists before updating status
+
+## TASK DATA MODEL
+
+### Fields
+- **ID** (integer): Unique identifier for each task, auto-generated
+- **Description** (string): The task description, required, non-empty
+- **Status** (boolean): Whether the task is complete (true) or incomplete (false), default false
+
+### Constraints
+- ID must be unique within the in-memory collection
+- Description must not be empty or contain only whitespace
+- Status must be either true (complete) or false (incomplete)
+- Task collection exists only in memory during application runtime
+
+## CLI INTERACTION FLOW
+
+### Main Menu
+The application presents a menu with the following options:
+```
+Todo List Application
+=====================
+1. Add Task
+2. View Tasks
+3. Update Task
+4. Delete Task
+5. Mark Task Complete/Incomplete
+6. Exit
+Choose an option (1-6):
+```
+
+### Feature Flows
+
+#### Add Task Flow
+1. User selects option 1
+2. System prompts: "Enter task description: "
+3. User enters description
+4. System validates description is not empty
+5. System creates new task with auto-generated ID and incomplete status
+6. System confirms: "Task added successfully with ID: [ID]"
+
+#### View Tasks Flow
+1. User selects option 2
+2. System checks if task list is empty
+3. If empty: displays "No tasks in the list"
+4. If not empty: displays all tasks in format:
+   ```
+   ID: 1 - [ ] Task Description (incomplete)
+   ID: 2 - [X] Task Description (complete)
+   ```
+5. Returns to main menu
+
+#### Update Task Flow
+1. User selects option 3
+2. System prompts: "Enter task ID to update: "
+3. User enters ID
+4. System validates ID exists
+5. System prompts: "Enter new task description: "
+6. User enters new description
+7. System validates description is not empty
+8. System updates task description
+9. System confirms: "Task updated successfully"
+
+#### Delete Task Flow
+1. User selects option 4
+2. System prompts: "Enter task ID to delete: "
+3. User enters ID
+4. System validates ID exists
+5. System removes task from memory
+6. System confirms: "Task deleted successfully"
+
+#### Mark Complete/Incomplete Flow
+1. User selects option 5
+2. System prompts: "Enter task ID to toggle status: "
+3. User enters ID
+4. System validates ID exists
+5. System toggles task status (complete ↔ incomplete)
+6. System confirms: "Task status updated successfully"
+
+#### Exit Flow
+1. User selects option 6
+2. Application terminates gracefully
+
+## ERROR CASES
+
+### Invalid Task ID
+- **Trigger:** User enters a task ID that doesn't exist
+- **Response:** "Error: Task with ID [ID] does not exist"
+- **Action:** Return to main menu
+
+### Empty Task List
+- **Trigger:** User tries to view tasks when list is empty
+- **Response:** "No tasks in the list"
+- **Action:** Return to main menu
+
+### Empty Description
+- **Trigger:** User enters an empty or whitespace-only description
+- **Response:** "Error: Task description cannot be empty"
+- **Action:** Return to main menu or re-prompt as appropriate
+
+### Invalid Menu Selection
+- **Trigger:** User enters menu option outside 1-6 range
+- **Response:** "Invalid option. Please choose 1-6."
+- **Action:** Re-display main menu
+
+## ACCEPTANCE CRITERIA
+
+### Functional Requirements
+- [ ] All five core features must be implemented as specified
+- [ ] Task data model must include all required fields and constraints
+- [ ] CLI interaction must follow the defined menu flow
+- [ ] All error cases must be handled appropriately
+- [ ] Application must run in console without external dependencies
+
+### Non-Functional Requirements
+- [ ] Application must maintain tasks only in memory during runtime
+- [ ] No persistent storage (files, databases) may be used
+- [ ] No authentication or user management required
+- [ ] No network connectivity or web interfaces
+- [ ] Application must be single-user only
+
+### Quality Requirements
+- [ ] Code must follow Python best practices
+- [ ] Error handling must be comprehensive
+- [ ] User interface must be clear and intuitive
+- [ ] Application must handle all specified error cases gracefully
+
+## IMPLEMENTATION CONSTRAINTS
+
+### Technology Stack
+- Python 3.x (latest stable version)
+- Standard library only (no external dependencies)
+- Console-based interface only
+
+### Architecture Constraints
+- In-memory data storage only
+- Single-threaded operation
+- No external services or APIs
+- No database connections
+- No file I/O operations
+
+### Feature Constraints
+- No authentication or authorization
+- No user accounts or profiles
+- No data persistence beyond runtime
+- No web interface or API endpoints
+- No advanced features (categories, due dates, etc.)
+
+## VALIDATION
+
+This specification complies with the global constitution by:
+- Following the Constitution → Specifications → Plan → Tasks → Implement sequence
+- Defining clear, implementable requirements without feature invention
+- Maintaining architectural boundaries that prevent future-phase feature leakage
+- Using only approved technology constraints (Python)
+- Supporting clean architecture principles with clear separation of concerns
+
+---
+*This specification defines the complete requirements for Phase I of the Evolution of Todo project. All implementation must strictly adhere to these requirements.*

@@ -1,0 +1,616 @@
+# EVOLUTION OF TODO PROJECT
+## Phase I Implementation Tasks
+
+**Effective Date:** January 4, 2026
+**Project:** Evolution of Todo
+**Phase:** I
+**Constitution Compliance:** Tasks derived from Phase I specification and technical plan
+
+## OVERVIEW
+
+This document breaks down the Phase I technical plan into atomic implementation tasks. Each task is small, testable, and sequential, providing sufficient detail to fully implement Phase I without introducing new features or future-phase concepts.
+
+---
+
+## TASK 001: Initialize Project Structure
+
+**Description:** Create the main Python application file with basic structure and imports
+
+**Preconditions:** 
+- Python 3.x environment available
+- No existing todo_app.py file
+
+**Expected Output:** 
+- Create todo_app.py file with proper imports and basic structure
+
+**Artifacts to be created/modified:**
+- todo_app.py (new file)
+
+**Specification References:**
+- Phase I Specification: Technology Stack section
+- Phase I Plan: Application Structure section
+
+**Implementation Notes:**
+- Import necessary modules from Python standard library only
+- Define global variables for task storage and ID counter
+- Add main function structure
+
+---
+
+## TASK 002: Implement Task Data Model
+
+**Description:** Define the in-memory data structure to store tasks as specified in the data model
+
+**Preconditions:** 
+- Project structure initialized (TASK 001 completed)
+
+**Expected Output:** 
+- Global variable `tasks` initialized as empty list
+- Global variable `next_id` initialized to 1
+- Task structure follows specification: {id: int, description: str, status: bool}
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Task Data Model section
+- Phase I Plan: In-Memory Data Structures section
+
+**Implementation Notes:**
+- Initialize `tasks = []` for storing task dictionaries
+- Initialize `next_id = 1` for ID generation
+
+---
+
+## TASK 003: Implement Add Task Function
+
+**Description:** Create function to add new tasks to the in-memory list with auto-generated ID
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `add_task(description)` that adds a task with unique ID and incomplete status
+- Validates description is not empty
+- Returns the ID of the newly created task
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-001: Add Task
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Function should validate description is not empty or whitespace-only
+- Auto-generate ID using next_id counter
+- Set initial status to False (incomplete)
+- Add task to tasks list
+
+---
+
+## TASK 004: Implement View Tasks Function
+
+**Description:** Create function to display all tasks with their ID, description, and status
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `view_tasks()` that displays all tasks in the specified format
+- Shows appropriate message when no tasks exist
+- Distinguishes completed from incomplete tasks
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-002: View Task List
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Check if tasks list is empty
+- Display format: "ID: X - [ ] Description (incomplete)" or "ID: X - [X] Description (complete)"
+- Use [ ] for incomplete tasks and [X] for complete tasks
+
+---
+
+## TASK 005: Implement Update Task Function
+
+**Description:** Create function to update an existing task's description by ID
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `update_task(task_id, new_description)` that updates task description
+- Validates that task ID exists
+- Validates that new description is not empty
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-003: Update Task
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Function should validate task_id exists in tasks list
+- Function should validate new_description is not empty or whitespace-only
+- Update the description field of the specified task
+
+---
+
+## TASK 006: Implement Delete Task Function
+
+**Description:** Create function to remove tasks from the in-memory list by ID
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `delete_task(task_id)` that removes task from tasks list
+- Validates that task ID exists before deletion
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-004: Delete Task
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Function should validate task_id exists in tasks list
+- Remove the task with the specified ID from the tasks list
+- Return boolean indicating success or failure
+
+---
+
+## TASK 007: Implement Toggle Task Status Function
+
+**Description:** Create function to toggle a task's completion status between complete/incomplete
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `toggle_task_status(task_id)` that toggles task completion status
+- Validates that task ID exists before updating status
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-005: Mark Task Complete/Incomplete
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Function should validate task_id exists in tasks list
+- Toggle the status field from True to False or False to True
+- Return boolean indicating success or failure
+
+---
+
+## TASK 008: Implement Task ID Validation Function
+
+**Description:** Create function to validate if a task ID exists in the tasks list
+
+**Preconditions:** 
+- Task data model implemented (TASK 002 completed)
+
+**Expected Output:** 
+- Function `validate_task_id(task_id)` that returns boolean indicating if ID exists
+- Used by other functions to validate task existence
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Error Cases section (Invalid Task ID)
+- Phase I Plan: Data Handling Layer section
+
+**Implementation Notes:**
+- Function should check if any task in the tasks list has the specified ID
+- Return True if found, False otherwise
+- Used by update, delete, and toggle functions
+
+---
+
+## TASK 009: Implement Display Menu Function
+
+**Description:** Create function to display the main menu with all available options
+
+**Preconditions:** 
+- Project structure initialized (TASK 001 completed)
+
+**Expected Output:** 
+- Function `display_menu()` that prints the main menu in the specified format
+- Shows all 6 menu options with proper formatting
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: CLI Interaction Flow section (Main Menu)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Display menu exactly as specified: "Todo List Application", separator line, options 1-6
+- Format should match specification: "1. Add Task", "2. View Tasks", etc.
+
+---
+
+## TASK 010: Implement Get User Input Function
+
+**Description:** Create function to handle user input with validation
+
+**Preconditions:** 
+- Project structure initialized (TASK 001 completed)
+
+**Expected Output:** 
+- Function `get_user_input(prompt)` that gets and validates user input
+- Handles numeric input validation for menu selections
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: CLI Interaction Flow section
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Function should accept a prompt string
+- Handle ValueError exceptions when converting input to integers
+- Return the validated input value
+
+---
+
+## TASK 011: Implement Error Message Display Function
+
+**Description:** Create function to display standardized error messages
+
+**Preconditions:** 
+- Project structure initialized (TASK 001 completed)
+
+**Expected Output:** 
+- Function `display_error(message)` that formats and displays error messages
+- Provides consistent error message formatting
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Error Cases section
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Function should accept an error message string
+- Format messages consistently (e.g., prefix with "Error: ")
+- Used by all functions to display error messages
+
+---
+
+## TASK 012: Implement Main Application Loop
+
+**Description:** Create the main loop that orchestrates all functionality and handles menu navigation
+
+**Preconditions:** 
+- All data handling functions implemented (TASKS 003-008 completed)
+- All CLI interface functions implemented (TASKS 009-011 completed)
+
+**Expected Output:** 
+- Main loop that displays menu, processes user input, and routes to appropriate functions
+- Continues until user selects exit option
+- Handles invalid menu selections gracefully
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: CLI Interaction Flow section (Main Menu)
+- Phase I Plan: CLI Control Flow section
+
+**Implementation Notes:**
+- Implement continuous loop that displays menu and processes selections
+- Route selections 1-6 to appropriate functions
+- Handle invalid selections (not 1-6) with error message
+- Exit when user selects option 6
+
+---
+
+## TASK 013: Implement Add Task Menu Flow
+
+**Description:** Integrate add task functionality with CLI interface and menu flow
+
+**Preconditions:** 
+- Add task function implemented (TASK 003 completed)
+- CLI interface functions implemented (TASKS 009-011 completed)
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 1, prompts for description and adds task
+- Validates input and displays appropriate confirmation or error message
+- Returns to main menu after operation
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-001: Add Task, CLI Interaction Flow section (Add Task Flow)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Prompt user: "Enter task description: "
+- Validate description is not empty
+- Call add_task function
+- Display confirmation: "Task added successfully with ID: [ID]"
+- Handle empty description error case
+
+---
+
+## TASK 014: Implement View Tasks Menu Flow
+
+**Description:** Integrate view tasks functionality with CLI interface and menu flow
+
+**Preconditions:** 
+- View tasks function implemented (TASK 004 completed)
+- CLI interface functions implemented (TASKS 009-011 completed)
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 2, displays all tasks or appropriate empty message
+- Returns to main menu after displaying tasks
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-002: View Task List, CLI Interaction Flow section (View Tasks Flow)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Call view_tasks function
+- Display "No tasks in the list" if tasks list is empty
+- Return to main menu after displaying tasks
+
+---
+
+## TASK 015: Implement Update Task Menu Flow
+
+**Description:** Integrate update task functionality with CLI interface and menu flow
+
+**Preconditions:** 
+- Update task function implemented (TASK 005 completed)
+- CLI interface functions implemented (TASKS 009-011 completed)
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 3, prompts for task ID and new description
+- Validates inputs and updates task
+- Displays appropriate confirmation or error message
+- Returns to main menu after operation
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-003: Update Task, CLI Interaction Flow section (Update Task Flow)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Prompt user: "Enter task ID to update: "
+- Validate task ID exists
+- Prompt user: "Enter new task description: "
+- Validate description is not empty
+- Call update_task function
+- Display confirmation: "Task updated successfully"
+- Handle invalid ID and empty description error cases
+
+---
+
+## TASK 016: Implement Delete Task Menu Flow
+
+**Description:** Integrate delete task functionality with CLI interface and menu flow
+
+**Preconditions:** 
+- Delete task function implemented (TASK 006 completed)
+- CLI interface functions implemented (TASKS 009-011 completed)
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 4, prompts for task ID and deletes task
+- Validates input and displays appropriate confirmation or error message
+- Returns to main menu after operation
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-004: Delete Task, CLI Interaction Flow section (Delete Task Flow)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Prompt user: "Enter task ID to delete: "
+- Validate task ID exists
+- Call delete_task function
+- Display confirmation: "Task deleted successfully"
+- Handle invalid ID error case
+
+---
+
+## TASK 017: Implement Mark Task Status Menu Flow
+
+**Description:** Integrate mark task status functionality with CLI interface and menu flow
+
+**Preconditions:** 
+- Toggle task status function implemented (TASK 007 completed)
+- CLI interface functions implemented (TASKS 009-011 completed)
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 5, prompts for task ID and toggles status
+- Validates input and displays appropriate confirmation or error message
+- Returns to main menu after operation
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: US-005: Mark Task Complete/Incomplete, CLI Interaction Flow section (Mark Complete/Incomplete Flow)
+- Phase I Plan: CLI Interface Layer section
+
+**Implementation Notes:**
+- Prompt user: "Enter task ID to toggle status: "
+- Validate task ID exists
+- Call toggle_task_status function
+- Display confirmation: "Task status updated successfully"
+- Handle invalid ID error case
+
+---
+
+## TASK 018: Implement Exit Menu Flow
+
+**Description:** Implement the exit functionality when user selects option 6
+
+**Preconditions:** 
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user selects option 6, application terminates gracefully
+- No additional output required beyond normal program termination
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: CLI Interaction Flow section (Exit Flow)
+- Phase I Plan: CLI Control Flow section
+
+**Implementation Notes:**
+- Break out of main loop when user selects option 6
+- Allow program to terminate normally
+
+---
+
+## TASK 019: Implement Invalid Menu Selection Handling
+
+**Description:** Add error handling for menu selections outside the 1-6 range
+
+**Preconditions:** 
+- Main application loop implemented (TASK 012 completed)
+
+**Expected Output:** 
+- When user enters invalid menu selection, displays error message and re-displays menu
+- Continues application loop after displaying error
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Error Cases section (Invalid Menu Selection)
+- Phase I Plan: Error Handling Strategy section
+
+**Implementation Notes:**
+- Validate menu selection is between 1 and 6
+- Display error: "Invalid option. Please choose 1-6."
+- Re-display menu after error message
+
+---
+
+## TASK 020: Implement Comprehensive Error Handling
+
+**Description:** Add all remaining error handling as specified in the requirements
+
+**Preconditions:** 
+- All functionality implemented (TASKS 001-019 completed)
+
+**Expected Output:** 
+- All error cases from specification are handled appropriately
+- Invalid task ID, empty task list, empty description, invalid menu selection
+- All errors display appropriate messages and return to main menu
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Error Cases section
+- Phase I Plan: Error Handling Strategy section
+
+**Implementation Notes:**
+- Ensure all error cases are handled as specified in the specification
+- Invalid Task ID: "Error: Task with ID [ID] does not exist"
+- Empty Task List: "No tasks in the list"
+- Empty Description: "Error: Task description cannot be empty"
+- Invalid Menu Selection: "Invalid option. Please choose 1-6."
+
+---
+
+## TASK 021: Implement Main Function and Entry Point
+
+**Description:** Create the main function and entry point to run the application
+
+**Preconditions:** 
+- All functionality implemented (TASKS 001-020 completed)
+
+**Expected Output:** 
+- Application can be run with `python todo_app.py`
+- Main function calls the application loop
+- Proper entry point structure
+
+**Artifacts to be created/modified:**
+- todo_app.py (modified)
+
+**Specification References:**
+- Phase I Specification: Technology Stack section
+- Phase I Plan: Application Structure section
+
+**Implementation Notes:**
+- Add if __name__ == "__main__": block
+- Call main function that starts the application loop
+- Ensure proper Python module structure
+
+---
+
+## TASK 022: Test All Functionality
+
+**Description:** Test all implemented functionality to ensure compliance with specification
+
+**Preconditions:** 
+- All implementation tasks completed (TASKS 001-021 completed)
+
+**Expected Output:** 
+- All Phase I requirements verified as implemented
+- All user stories satisfied
+- All error cases handled appropriately
+- Application runs correctly in console
+
+**Artifacts to be created/modified:**
+- todo_app.py (tested, no modifications expected)
+
+**Specification References:**
+- Phase I Specification: All sections
+- Phase I Plan: All sections
+
+**Implementation Notes:**
+- Test all 5 core features (add, view, update, delete, mark complete)
+- Test all error cases
+- Verify data model compliance
+- Verify CLI flow compliance
+- Ensure no future-phase features were introduced
+
+---
+
+## IMPLEMENTATION SEQUENCE
+
+The tasks should be completed in numerical order (001-022) to ensure proper dependencies are met. Each task builds upon the previous ones to create a complete implementation of Phase I.
+
+## COMPLIANCE VERIFICATION
+
+All tasks derive strictly from Phase I specification and technical plan:
+- No new features introduced beyond those specified
+- No future-phase concepts included
+- All implementation follows approved specification and plan
+- Technology constraints (Python standard library only) maintained
+
+---
+*These tasks provide a complete breakdown for implementing Phase I of the Evolution of Todo project. All implementation must follow these tasks to ensure specification compliance.*
